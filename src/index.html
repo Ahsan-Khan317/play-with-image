@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="image-editor by html,cssand js">
+    <title>image-editor</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="/src/output.css">
+</head>
+<body class="h-screen w-screen bg-amber-300 overflow-hidden">
+    <section class="h-full w-full flex flex-col justify-start items-center container bg-red-400 m-auto p-10 xl:gap-20  gap-4 ">
+        <div class="k1  flex flex-col xl:flex-row  justify-start xl:text-6xl gap-5 xl:justify-around h-auto w-full text-4xl  ">
+            
+            <span class="flex flex-col items-center justify-center h-auto w-auto gap-8 container ">Brightness <input type="range" value="1" min="0" max="10" ></span>
+
+            <span class="flex flex-col items-center justify-center h-auto w-auto gap-8 container"> Blur <input type="range" value="1" min="0" max="10" ></span>
+
+          <span class="  flex flex-col items-center justify-center h-auto w-auto gap-8 container"> color  <input type="color" class="w-[150px] h-[30px]"></span>
+        </div>
+
+        <div class=" h-auto xl:h-[350px]  m-auto xl:w-[80%] w-full   flex justify-center items-center container ">
+
+                   <div class=" btn text-gray-400 text-[200px] not-xl:text-[100px] gap-x-0.5 text-center  flex-col   justify-start gap-0 cursor-pointer">+  <span class="text-[50px] not-xl:text-xl">Upload Picture Here</span></div>
+
+
+
+<img src="https://images.unsplash.com/photo-1754732494172-5c1d2db8230c?q=80&w=1468&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="" class=" hidden
+w-full h-full object-cover rounded-2xl container ">
+<div class="ic size-10 relative md:bottom-60  bottom-25 right-1 text-gray-700 flex justify-center items-center text-4xl cursor-pointer hidden"><i class="fa-solid fa-xmark"></i></div>
+
+<input type="file" class="file hidden" accept="image/*">
+
+
+
+
+        </div>
+
+
+
+
+    </section>
+<script>
+
+document.addEventListener("DOMContentLoaded",()=>{
+let blu=document.querySelector("img");
+//uploading pic btn
+
+let btn = document.querySelector(".btn");
+btn.addEventListener("click",()=>{
+    document.querySelector(".file").click();
+    document.querySelector(".file").addEventListener("change",()=>{
+        let file = document.querySelector(".file").files[0];
+        if (file){
+            let url = URL.createObjectURL(file);blu.style.display="initial";
+    icon.style.display ="initial";blu.src=url;
+    btn.style.display="none";
+    
+        }
+    })
+
+
+
+
+
+
+})
+
+
+
+
+//icon
+let icon = document.querySelector(".ic");
+icon.addEventListener("click",()=>{
+    blu.style.display="none";
+    icon.style.display ="none";
+    btn.style.display="initial"
+})
+//image feature
+
+let sct = document.querySelector("section");
+let k,b,c;
+
+let all = document.querySelectorAll(".k1 span input");
+all.forEach((a)=>{
+a.addEventListener("change",function(){
+    br(all[0].value);
+         bl(all[1].value);
+     
+         cl(all[2].value);
+})
+})
+
+
+function br(val){
+    b =val;  console.log(b);
+blu.style.filter=`blur(${k}px) brightness(${b})`;
+
+}
+
+
+
+function bl(val){
+    k =val;
+    console.log(k);
+blu.style.filter=`blur(${k}px) brightness(${b})`;
+
+}
+
+
+function cl(val){
+    c=val;  console.log(c);
+
+    sct.style.backgroundColor =`${c}`;
+
+}
+
+
+
+
+
+
+})
+
+
+</script>
+
+
+
+</body>
+</html> 
